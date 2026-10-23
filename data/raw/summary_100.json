@@ -1,0 +1,15 @@
+{
+  "scope": "100 fully collected companies selected in source collection order",
+  "business_year": 2025,
+  "company_count": 100,
+  "report_count": 100,
+  "company_detail_count": 100,
+  "finance_company_count": 100,
+  "finance_rows": 2635,
+  "report_section_company_count": 100,
+  "report_sections": 3820,
+  "complete_companies": 100,
+  "failed_stages_in_selection": 0,
+  "source_archive": "outputs(1).zip",
+  "note": "Report sections are not yet split into final vector-search chunks."
+}

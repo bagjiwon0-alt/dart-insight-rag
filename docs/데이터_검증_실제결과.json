@@ -1,0 +1,20 @@
+{
+  "company_count": 100,
+  "unique_company_count": 100,
+  "finance_rows": 2635,
+  "section_count": 3820,
+  "section_company_count": 100,
+  "errors": [],
+  "error_count": 0,
+  "passed": true,
+  "verified_date": "2026-10-22",
+  "raw_file_sha256": {
+    "summary_100.json": "4b6c4f17231286d8c6d6953641a0d884295fd5429444360badeb2f8eaebaa328",
+    "companies_enriched_100.csv": "666029a7eb41497f94d2fa8fd4eb6ecbca9b549eaa575949b24d5cff6ffd6e5a",
+    "annual_reports_2025_100.csv": "179ecf0a7ae7f7eef6a1dc57c098714c85bcc713f03cc7c923a03e137f34ef34",
+    "finance_2025_100.csv": "2a3cc743cdca3b201286c733444ae7eccd69bd26921b0c6c6f26515120893fca",
+    "README.txt": "4d0ecf07cce42dfc79458382d9142274c0170ac72c3796e88d0a7f9fd81d6dd9",
+    "collection_status_100.csv": "0df459f9ceb465e0a245b7d035ed710d838ec4aa1863f806f2a10deac8227296",
+    "report_sections_100.jsonl": "cea1abf7d5c2847fd76e26b8a76c7da1d4fcd81ec6877773fce5386409f756a0"
+  }
+}

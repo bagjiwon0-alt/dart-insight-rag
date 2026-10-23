@@ -1,0 +1,1 @@
+"""SSAFY GMS integration adapters."""

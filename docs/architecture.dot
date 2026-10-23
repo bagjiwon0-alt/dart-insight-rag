@@ -1,0 +1,17 @@
+digraph DARTInsight {
+  graph [rankdir=LR, bgcolor="white", pad=0.25, nodesep=0.4, ranksep=0.6, fontname="DejaVu Sans"];
+  node [fontname="DejaVu Sans",fontsize=11,shape=box,style="rounded,filled",fillcolor="#eaf2fa",color="#9db4cc"];
+  edge [color="#57748f",arrowsize=0.8];
+  ui [label="Streamlit UI\nCompany / Chat / Explorer / Report",fillcolor="#dfefff"];
+  planner [label="Prompt 1\nSearch term planning"];
+  fts [label="Local OpenDART source\nSQLite FTS5 (3,820 sections)",fillcolor="#fff2db"];
+  selector [label="Prompt 2\nCandidate selection"];
+  split [label="Chunk / Cache / Embed"];
+  docs [label="Chroma: Report chunks",shape=cylinder,fillcolor="#e5f4e6"];
+  meta [label="Chroma: Company meta (100)",shape=cylinder,fillcolor="#e5f4e6"];
+  finance [label="Structured financials\n2,635 rows",fillcolor="#fff2db"];
+  retrieve [label="LangGraph / retrieve"];
+  generate [label="LangGraph / generate\nPrompt 3 + cited-only answers",fillcolor="#e6e3fb"];
+  ui -> planner -> fts -> selector -> split -> docs -> retrieve -> generate -> ui;
+  meta -> retrieve; finance -> docs;
+}

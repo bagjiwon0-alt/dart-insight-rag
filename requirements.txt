@@ -1,0 +1,24 @@
+# Versions follow the official SSAFY AI Core Project 2 specification (pages 5-6).
+langchain==1.3.14
+langgraph==1.2.10
+langsmith==0.10.17
+langchain-core==1.6.0
+langchain-openai==1.4.3
+langchain-community==0.4.2
+langchain-chroma==1.1.0
+langchain-text-splitters==1.1.2
+chromadb==1.5.9
+openai==2.54.0
+streamlit==1.62.0
+requests==2.34.2
+python-dotenv==1.2.3
+typing-extensions==4.16.0
+pandas>=2.2,<3
+pytest>=8,<10
+
+# True multilingual local semantic embeddings. Downloads model at first use.
+sentence-transformers>=3.4,<6
+
+# OpenDART regulatory-report parsing / original collection code.
+beautifulsoup4>=4.12,<5
+lxml>=5,<7

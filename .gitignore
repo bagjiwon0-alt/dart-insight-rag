@@ -1,0 +1,22 @@
+.env
+.env.*
+!.env.example
+__pycache__/
+.pytest_cache/
+*.pyc
+.venv/
+venv/
+data/chroma/
+data/processed/*.sqlite3
+/data/cache/*.json
+/outputs/*
+.DS_Store
+
+# Source data collection checkpoints and exported raw snapshots
+/scripts/collection/outputs/
+/scripts/collection/checkpoints/
+/scripts/collection/data/report_zips/
+/scripts/collection/data/company_cache/
+/scripts/collection/data/finance_cache/
+/data/export_preview/
+/data/exports/
