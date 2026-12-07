@@ -1,0 +1,10 @@
+# Local dev setup for DART Insight (localhost only).
+# install-elastic.ps1 appends this block to kibana-<ver>/config/kibana.yml.
+server.host: "localhost"
+server.port: 5601
+elasticsearch.hosts: ["http://localhost:9200"]
+telemetry.optIn: false
+telemetry.allowChangingOptInStatus: false
+i18n.locale: "en"
+# Elasticsearch security is disabled for this local-only setup; hide the reminder toast.
+security.showInsecureClusterWarning: false

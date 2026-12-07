@@ -1,0 +1,10 @@
+# Local single-node dev setup for DART Insight (localhost only).
+# install-elastic.ps1 appends this block to elasticsearch-<ver>/config/elasticsearch.yml.
+# Security is OFF on purpose: the node binds to 127.0.0.1 and holds only public DART data.
+# Do not reuse this config on a machine reachable from a network.
+cluster.name: dart-insight
+discovery.type: single-node
+network.host: 127.0.0.1
+http.port: 9200
+xpack.security.enabled: false
+xpack.security.enrollment.enabled: false

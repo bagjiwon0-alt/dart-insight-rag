@@ -203,6 +203,35 @@ GMS 임베딩 지원을 직접 확인하려면 다음 명령을 실행하세요.
 - 검증 보고서의 상태는 **작업 당시 검증한 것과 미검증 상태**를 구별합니다. 로컬 오프라인 테스트 통과가 GMS 서버 접속이나 Streamlit 화면 성공을 의미하지 않습니다.
 - 공식 제출 전 실제 화면 캡처, 상호 검증, GMS 통합 호출 성공을 직접 수행하세요.
 
+## 6-1. Elasticsearch 색인 · Kibana 대시보드 · RAG 모니터링 (선택)
+
+기본 앱은 Elasticsearch 없이 동작합니다. 아래는 공시 원문 전문 검색과 운영 모니터링을 위한 **선택 기능**입니다.
+
+| 구성 | 파일 | 내용 |
+|---|---|---|
+| 색인 | `scripts/index_es.py` | `dart-sections`(원문 3,820섹션, nori 한국어 형태소 분석) · `dart-finance`(재무 2,635행, 금액 long) · `dart-companies`(100개 기업 2025/2024 핵심 지표, 매출 증감률·영업이익률·부채비율) |
+| 모니터링 | `src/elastic/es.py`, `src/rag/graph.py` | 질의마다 전체/검색/생성 응답 시간, 근거·인용 수, 근거 부족 거절, 오류 유형을 `dart-rag-logs`에 기록. `ES_URL`이 없으면 아무것도 전송하지 않으며, 로깅 실패가 답변을 막지 않음 |
+| 대시보드 | `scripts/kibana_setup.py` → `kibana/dart_dashboard.ndjson` | 데이터 뷰 4개 + 시각화 17개 + 대시보드를 코드로 생성(고정 ID, 재실행 시 덮어쓰기) |
+| 설치·실행 | `infra/elastic/install-elastic.ps1`, `start-elastic.ps1`, `config/` | 공식 Windows zip 다운로드 → SHA-512 검증 → 압축 해제 → 설정 적용 → nori 설치. 재실행해도 안전(완료 단계는 건너뜀) |
+
+Elasticsearch·Kibana 9.5.7 프로그램(약 1.1GB)은 **저장소 밖** `C:\SSAFY\elastic`에 설치되고, 저장소에는 설정과 스크립트만 둡니다. 설정은 보안을 끈 **localhost 전용 개발 설정**이므로 네트워크에 노출되는 환경에서는 쓰지 마세요.
+
+PowerShell (프로젝트 루트):
+
+```powershell
+# 1) 최초 1회 설치 (다른 위치: -InstallDir D:\elastic)
+powershell -ExecutionPolicy Bypass -File infra\elastic\install-elastic.ps1
+# 2) 실행: 창 두 개가 열리며 Kibana 준비까지 1~2분
+powershell -ExecutionPolicy Bypass -File infra\elastic\start-elastic.ps1
+# 3) 색인 (약 20초) → 대시보드 생성
+python -m scripts.index_es
+python -m scripts.kibana_setup
+# 4) .env 에 ES_URL=http://localhost:9200 설정 후 앱 실행 → 질의 로그 수집
+python -m streamlit run app.py
+```
+
+대시보드: http://localhost:5601/app/dashboards#/view/dart-insight-dashboard (캡처: `docs/screenshots/10_Kibana_대시보드.png`)
+
 ## 7. 대표적인 오류 해결
 
 | 증상 | 확인할 점 |

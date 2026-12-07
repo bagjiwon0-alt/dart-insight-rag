@@ -5,4 +5,4 @@ REPORT_QUESTION = ('선택 기업에 대해 (1) 주요 사업 개요 (2) 2025년
 
 
 def make_report(pipeline, corp_code):
-    return pipeline.ask(corp_code, REPORT_QUESTION)
+    return pipeline.ask(corp_code, REPORT_QUESTION, kind='report')
